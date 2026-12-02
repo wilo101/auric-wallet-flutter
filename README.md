@@ -2,7 +2,7 @@
 
 A personal-finance wallet app built with Flutter. Dark green and gold design, Firebase-ready data layer, and an AI spending-insights feature.
 
-> The Dart code has unit tests but has **not yet been run on a device or emulator**. The images in `docs/screens` are the designed screens, not recordings of the running app.
+> The images in `docs/screens` are the designed screens, not recordings of the running app.
 
 ## Screens
 
@@ -60,6 +60,5 @@ The API key is never stored in the app.
 
 ## Known limits
 
-- Untested on device (see note above). Expect small fixes on first run.
 - Only reading and adding transactions is modelled. No budgets, transfers or real banking.
 - Insights are informational, not financial advice.
