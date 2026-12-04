@@ -34,7 +34,7 @@ class AppTheme {
             fontSize: 16, fontWeight: FontWeight.w600, color: AuricColors.textPrimary),
         bodyMedium: TextStyle(fontSize: 14, color: AuricColors.textMuted),
       ),
-      cardTheme: CardTheme(
+      cardTheme: CardThemeData(
         color: AuricColors.surface,
         elevation: 0,
         shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(20)),
