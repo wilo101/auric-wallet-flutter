@@ -33,11 +33,12 @@ class LlmInsightsService implements InsightsService {
               headers: {'Content-Type': 'application/json'},
               body: jsonEncode({'summary': _summarize(txs), 'format': 'insights_v1'}))
           .timeout(const Duration(seconds: 12));
-      if (res.statusCode != 200) return fallback.generate(txs);
+      if (res.statusCode != 200) return await fallback.generate(txs);
       final list = (jsonDecode(res.body)['insights'] as List)
           .map((e) => SpendingInsight.fromJson(e as Map<String, dynamic>))
           .toList();
-      return list.isEmpty ? fallback.generate(txs) : list;
+      if (list.isEmpty) return await fallback.generate(txs);
+      return list;
     } catch (_) {
       // Network error, timeout, bad JSON: the screen must never break.
       return fallback.generate(txs);
